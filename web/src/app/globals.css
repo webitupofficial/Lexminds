@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #FAF7F0; /* warm ivory paper */
+  --bg-secondary: #EFE9DD;
+  --bg-surface: #FFFDF9;
+  --bg-card: #FFFDF9;
+  --text-primary: #111218;
+  --text-secondary: #323647;
+  --text-muted: #5E606A;
+  --accent-primary: #5B3DF5;
+  --accent-primary-hover: #482CE0;
+  --accent-secondary: #FF5A5F;
+  --accent-secondary-hover: #E83E44;
+  --border-color: #17181D;
+  --border-subtle: #E2DBD0;
+  --border-strong: #17181D;
+  --shadow-brutal-color: #17181D;
+}
+
+.dark {
+  --bg-primary: #0A0B0E; /* deep ink */
+  --bg-secondary: #12131A;
+  --bg-surface: #141622;
+  --bg-card: #141622;
+  --text-primary: #F8F4EA;
+  --text-secondary: #DAD7E2;
+  --text-muted: #B8B5C2;
+  --accent-primary: #8B7CFF; /* royal violet */
+  --accent-primary-hover: #AA94FF;
+  --accent-secondary: #FF6B6B;
+  --accent-secondary-hover: #FF7D83;
+  --border-color: #262938;
+  --border-subtle: #1C1E2A;
+  --border-strong: #E7E1D5;
+  --shadow-brutal-color: #050608;
+}
+
+/* Controlled Atmospheric Royal Violet Glow */
+.atmospheric-glow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 65vh;
+  max-width: 1400px;
+  background: radial-gradient(ellipse 75% 60% at 50% -10%, rgba(91, 61, 245, 0.08), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .atmospheric-glow {
+  background: radial-gradient(ellipse 80% 65% at 50% -10%, rgba(139, 124, 255, 0.16), rgba(91, 61, 245, 0.05) 45%, transparent 75%);
+}
+
+/* Authentic Wrinkled Paper Background Texture */
+/* Mobile-first: disabled on phone viewports (<=768px) to eliminate LCP delay & bandwidth waste */
+.paper-texture-overlay {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .paper-texture-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('/textures/wrinkled-paper.jpg');
+    background-repeat: repeat;
+    background-size: 600px 600px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+    transition: opacity 0.25s ease;
+  }
+
+  .dark .paper-texture-overlay {
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    filter: contrast(140%) brightness(80%);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Neo-Brutalist & Minimalist Surface Utilities */
+.neo-border {
+  border: 1px solid var(--border-strong);
+}
+
+.neo-border-thick {
+  border: 2px solid var(--border-strong);
+}
+
+.neo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: 2px 2px 0px var(--shadow-brutal-color);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--shadow-brutal-color);
+}
+
+/* Neo-Brutalist Interactive Buttons */
+.btn-neo-primary,
+.btn-brand-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-brutal-color);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-neo-primary:hover,
+.btn-brand-primary:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-brutal-color);
+}
+
+.btn-neo-primary:active,
+.btn-brand-primary:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 0px 0px 0px var(--shadow-brutal-color);
+}
+
+.btn-brand-coral {
+  background-color: var(--accent-secondary);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-brutal-color);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-coral:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-brutal-color);
+}
+
+.btn-brand-coral:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 0px 0px 0px var(--shadow-brutal-color);
+}
+
+.btn-neo-secondary,
+.btn-brand-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-brutal-color);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.btn-neo-secondary:hover,
+.btn-brand-secondary:hover {
+  background-color: var(--bg-secondary);
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-brutal-color);
+}
+
+.btn-neo-secondary:active,
+.btn-brand-secondary:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 0px 0px 0px var(--shadow-brutal-color);
+}
+
+/* Tactile Neumorphic Controls (Selective for Inputs & Utility Switches) */
+.tactile-control {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dark .tactile-control {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.tactile-control:focus-within,
+.tactile-control:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1.5px var(--accent-primary);
+}
+
+.tactile-segmented {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  padding: 3px;
+  border-radius: 4px;
+}
+
+/* Liquid Glass Feature Panel & Masthead */
+.liquid-glass-nav {
+  background-color: rgba(247, 243, 236, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dark .liquid-glass-nav {
+  background-color: rgba(16, 17, 22, 0.88);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.liquid-glass-dossier {
+  background: var(--bg-card);
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 3px 3px 0px var(--shadow-brutal-color);
+}
+
+.liquid-glass-dossier::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(91, 61, 245, 0.08) 0%, transparent 75%);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.dark .liquid-glass-dossier::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(139, 124, 255, 0.12) 0%, transparent 75%);
+  opacity: 0.9;
+}
+
+/* Editorial Structure & Hairline Dividers */
+.hairline-rule {
+  border-color: var(--border-subtle);
+}
+
+.hairline-divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+}
+
+.editorial-dossier {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+}
+
+.editorial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 1px 1px 0px var(--shadow-brutal-color);
+}
+
+/* Legal Treatise Prose Typography */
+.legal-prose {
+  color: var(--text-secondary);
+  line-height: 1.85;
+  font-size: 1.0625rem;
+}
+
+.legal-prose h1, .legal-prose h2, .legal-prose h3 {
+  color: var(--text-primary);
+  font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.legal-prose h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+}
+
+.legal-prose h3 {
+  font-size: 1.25rem;
+}
+
+.legal-prose p {
+  margin-bottom: 1.35rem;
+}
+
+.legal-prose ul, .legal-prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.legal-prose blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* Micro-animations & Reduced Motion Compliance */
+@keyframes editorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-reveal {
+  animation: editorialFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
